@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Top 10 Fashion Brands In The World(Fashion Guide)</title>
+    <style>
+        /* General Styles */
+        body {
+	    background-image: url('pexels-eberhardgross-443446.jpg');
+            font-family: Copperplate, Brush script;
+            margin: 0;
+            padding: 0;
+            background-size: cover;
+            color: #000000;
+            line-height: 1.6;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: -1; 
+        }
+
+        .btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #218838;
+        }
+
+        #cart-count {
+            background: red;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 50%;
+            font-size: 14px;
+            margin-left: 6px;
+        }
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+            transition: color 0.3s; 
+        }
+        a:hover { 
+            color: #FF0000; 
+        }
+	 h2 {
+	    color: #FFFFFF;
+	    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+	}
+        h1, h3 { 
+            color: #000000; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1); 
+        }
+        .container {
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 15px; 
+            position: relative; 
+            z-index: 1; 
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        nav h1 { margin: 0; font-size: 1.8em; }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li { margin-left: 20px; }
+        nav ul li a {
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background 0.3s, transform 0.3s;
+        }
+        nav ul li a:hover { background: #f8f9fa; transform: scale(1.05); }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            min-height: 100vh;
+            position: relative;
+        }
+        #home {
+            background: rgba(255, 255, 255, 0.9);
+            text-align: left;
+            background-image: url('pexels-eberhardgross-443446.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.5);
+            z-index: -1;
+        }
+        #products {
+            background: rgba(248, 249, 250, 0.9);
+            background-image: url('pexels-eberhardgross-443446.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        #products::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(248, 249, 250, 0.8);
+            z-index: -1;
+        }
+        #contacts {
+            background: rgba(255, 255, 255, 0.9);
+            background-image: url('pexels-eberhardgross-443446.jpg');
+            background-size: cover;
+            background-position: left;
+            background-attachment: fixed;
+       }
+        #contacts::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.7);
+            z-index: -1;
+        }
+	    /* Buttons */
+    .add-btn {
+        background-color: #000000;
+        color: blue;
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .add-btn:hover {
+        background-color: #FF0000;
+    }
+
+    .add-btn.in-cart {
+        background-color: gray;
+        cursor: not-allowed;
+    }
+        /* Home Section */
+        #home .intro { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            font-size: 1.2em; 
+            animation: fadeIn 2s ease-in; 
+        }
+
+        /* Products Section */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .brand-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: slideUp 1s ease-out;
+        }
+        .brand-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2); 
+        }
+        .brand-image { 
+            width: 100%; 
+            height: 200px; 
+            object-fit: cover; 
+            transition: transform 0.3s; 
+            cursor: pointer;
+        }
+        .brand-image:hover { transform: scale(1.05); }
+        .brand-content { padding: 20px; }
+        .brand-name { font-size: 1.5em; margin-bottom: 10px; }
+        .brand-desc { margin-bottom: 15px; }
+        .product { font-weight: bold; color: #495057; }
+        .price { color: #28a745; font-size: 1.2em; }
+
+        /* Contacts Section */
+        #contacts form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(248, 249, 250, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 2s ease-in;
+        }
+        form label { display: block; margin-bottom: 5px; font-weight: bold; }
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        form input:focus, form textarea:focus { border-color: #000000; outline: none; }
+        form button {
+            background: linear-gradient(45deg, #000000, #000000);
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: background 0.3s, transform 0.3s;
+        }
+        form button:hover { 
+            background: linear-gradient(45deg, #FF0000, #000000); 
+            transform: scale(1.05); 
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(51, 51, 51, 0.9);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav .container { flex-direction: column; }
+            nav ul { margin-top: 10px; }
+            .brand-grid { grid-template-columns: 1fr; }
+        }
+
+      /* --- FULL PHOTO MODAL --- */
+        #imgModal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: rgba;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #imgModalContent {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .image-modal-close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-size: 45px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000000;
+        }
+
+    .close-cart {
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-size: 22px;
+        cursor: pointer;
+        color: #006699;
+    }  
+
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>Fashion Brands In The World(Fashion Guide)</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contacts">Contacts</a></li>
+            </ul>
+        </div>
+    </nav>
+	    <section id="home">
+    <section id="products">
+        <div class="container">
+		<h2>Shopping Cart 🛒 <span id="cart-count">0</span></h2>
+            <div class="brand-grid">
+                <!-- Repeat Products for all 10-->
+                <div class="brand-card">
+                    <img src="tinywow_product 1_86158140.jpg" alt="Louis Vuitton" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">1. Louis Vuitton</h3>
+                        <p class="brand-desc"> Louis Vuitton: Louis Vuitton is a French luxury fashion house founded in 1854 by the designer of the same name, known for its highend leather goods, particularly its iconic trunks and handbags. The brand is now one of the world's leading luxury companies, a division of LVMH, and its products range from luggage and accessories to ready-to-wear, shoes, and perfumes, all featuring the famous LV monogram on many items.</p>
+                        <p class="product">OnTheGo (OTG) East West in Reverse Monogram Canvas & Gold Hardware Microchip</p>
+                        <p class="price">₱148,000.00</p>
+	 <button class="btn" onclick="addToCart()">Add to Cart</button>
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+} <button class="btn" onclick="addToCart()">Add to Cart</button>
+</div>
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 2_86158056.jpg" alt="Gucci" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">2. Gucci</h3>
+                        <p class="brand-desc"> Gucci is a renowned Italian luxury fashion house based in Florence, known for its high-end handbags, ready-to-wear clothing, footwear, and accessories. Founded in 1921 by Guccio Gucci, the brand began as a leather goods and luggage retailer and has since expanded globally, becoming one of the world's foremost luxury brands. Today, it is owned by the French multinational corporation Kering.</p>
+                        <p class="product">GG Marmont Flap Bag Large in Black Matelasse Leather & Aged Gold Hardware</p>
+                        <p class="price">₱91,000.00</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 3_86158047.jpg" alt="Chanel" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">3. Chanel</h3>
+                        <p class="brand-desc">Chanel is a French luxury fashion house founded by Coco Chanel in 1910, known for ready-to-wear clothing, luxury goods, and accessories like the "Chanel Suit" and the "little black dress". It is also famous for its iconic perfumes, particularly Chanel No. 5, and is now privately owned by the Wertheimer family. The brand has become a global symbol of elegance and simplicity, with its designs heavily inﬂuenced by menswear.</p>
+                        <p class="product"Chanel Rouge Allure Velvet Luminous Matte Lip Colour</p>
+                        <p class="price">₱3,553.50</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 4_86158039.jpg" alt="Dior" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">4. Dior</h3>
+                        <p class="brand-desc">Dior is a French luxury goods company that sells high-fashion clothing, leather goods, accessories, footwear, fragrance, and beauty products. Founded by Christian Dior in 1946, the brand became famous for its "New Look" in 1947 and is now a multinational corporation controlled by Bernard Arnault's LVMH luxury conglomerate.</p>
+                        <p class="product">Christian Dior Capture Totale Dream Skin Perfect Skin 2 x 0.5oz, 2 x</p>
+                        <p class="price">₱6,381.07</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 5_86154772.jpg" alt="Hermès" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">5. Hermès</h3>
+                        <p class="brand-desc">Hermès is a French luxury goods company founded in 1837, initially as a saddlery workshop for noblemen. Today, it is known for a wide range of high-end products, including leather goods (especially its iconic Birkin and Kelly bags), silk 
+scarves, ready-to-wear clothing, watches, jewelry, and perfume. The brand is built on values of craftsmanship, quality, creativity, and independence, and is a family-owned company known for its timeless elegance and exclusivity.</p>
+                        <p class="product"> Hermès Barénia EDP Intense</p>
+                        <p class="price">₱5,450.67</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 6_86154768.jpg" alt="Prada" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">6. Prada</h3>
+                        <p class="brand-desc">Prada is an Italian luxury fashion house founded in 1913 by Mario Prada in Milan, Italy. It is known for its luxury goods, including leather handbags, accessories, footwear, ready-towear clothing, and fragrances, and is recognized for its 
+understated, innovative style. The company is part of the Prada Group, which also owns other brands like Miu Miu.</p>
+                        <p class="product">1MC208 Portacarte Card Holder (Navy Blue)</p>
+                        <p class="price">₱20,000.00</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 7_86154756.jpg" alt="Versace" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">7. Versace</h3>
+                        <p class="brand-desc">Versace is an Italian luxury fashion company founded by Gianni Versace in 1978, known for its high-end ready-to-wear clothing, accessories, and haute couture. The brand is instantly recognizable by its logo, which is the head of the mythological ﬁgure Medusa, a symbol chosen for its power to captivate and have a hypnotic effect on people. Following Gianni Versace's death in 1997, his sister, Donatella Versace, became the head of design and continues to lead the brand's creative direction.</p>
+                        <p class="product">Versace Pour Homme Eau de Toilette</p>
+                        <p class="price">₱2,636.33</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 8_86154741.jpg" alt="Burberry" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">8. Burberry</h3>
+                        <p class="brand-desc">Burberry is a British luxury fashion house founded in 1856 that is known for its high-end ready-to-wear clothing, accessories, and footwear, especially its iconic trench coats. The brand was built on innovation, including the invention of the weatherproof gabardine fabric by its founder, Thomas Burberry. Today, it is a globally recognized brand with a signature check pattern and a focus on both heritage and contemporary design.</p>
+                        <p class="product">Burberry Her Eau de Parfum</p>
+                        <p class="price">₱6,895.69</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 9_86154733.jpg" alt="Nike" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">9.Nike</h3>
+                        <p class="brand-desc">Nike is a multinational corporation that designs, develops, manufactures, and sells athletic footwear, apparel, equipment, and accessories. Founded in 1964 as Blue Ribbon Sports, the company is now the world's largest supplier of athletic shoes and apparel and is known for its "Swoosh" logo and "Just Do It" slogan. The name "Nike" comes from the Greek goddess of victory.</p>
+                        <p class="product">Nike Air Max INTRLK Lite Women's</p>
+                        <p class="price">₱3,436.00</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+                <div class="brand-card">
+                    <img src="tinywow_product 10_86154726.jpg" alt="Zara" class="brand-image">
+                    <div class="brand-content">
+                        <h3 class="brand-name">10. Zara</h3>
+                        <p class="brand-desc">Zara is a global fast fashion retailer owned by the Spanish multinational Inditex, known for quickly turning runway trends into affordable clothing for men, women, and children. The brand was founded in Spain in 1975 and is one of the world's 
+largest fashion retailers, selling clothes, accessories, beauty products, and perfumes.</p>
+                        <p class="product">Zara Spring Women's High Waist Temperament Flared Jeans 1416222</p>
+                        <p class="price">₱1,498.00</p>
+	<button class="btn" onclick="addToCart()">Add to Cart</button>
+
+
+<script>
+function toggleMenu() {
+    document.getElementById('menu').classList.toggle('open');
+}
+</script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <form action="#" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="email">Address:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                
+                <button type="submit">Enter</button>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- IMAGE MODAL -->
+    <div id="imgModal">
+        <span class="image-modal-close">&times;</span>
+        <img id="imgModalContent">
+    </div>
+
+    <script>
+        // Select all product images
+        const productImages = document.querySelectorAll(".brand-image");
+        const modal = document.getElementById("imgModal");
+        const modalImg = document.getElementById("imgModalContent");
+        const modalClose = document.querySelector(".image-modal-close");
+
+        // Open modal when clicking an image
+        productImages.forEach(image => {
+            image.addEventListener("click", () => {
+                modal.style.display = "flex";
+                modalImg.src = image.src;
+            });
+        });
+
+        // Close modal on clicking X
+        modalClose.addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+
+        // Close modal when clicking outside the image
+        modal.addEventListener("click", (e) => {
+            if (e.target === modal) modal.style.display = "none";
+        });
+	    let cartCount = 0;
+
+    function addToCart() {
+        cartCount++;
+        document.getElementById("cart-count").innerText = cartCount;
+        alert('✅ Item Added To Cart!');
+    }
+    </script>
+</body>
+</html>
